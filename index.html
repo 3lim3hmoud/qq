@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>وِصال — تحدي وصراحة واعترافات لاثنين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#170b1f;
+  --deep2:#20112c;
+  --panel:#2a1638;
+  --panel2:#341c44;
+  --rose:#e0507a;
+  --rose-dim:#a8385c;
+  --gold:#d7a34e;
+  --gold-dim:#a9803c;
+  --teal:#4fb0a5;
+  --ink:#f5ece6;
+  --muted:#c3aad0;
+  --faint:#8a6f9c;
+  --truth:#5ba3c9;
+  --dare:#e0507a;
+  --chance:#d7a34e;
+  --r-card: 22px;
+  --shadow: 0 30px 60px -20px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 8%, rgba(224,80,122,.16), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(79,176,165,.13), transparent 45%),
+    linear-gradient(160deg, var(--deep) 0%, var(--deep2) 55%, #180a20 100%);
+  color:var(--ink);
+  font-family:'Tajawal',sans-serif;
+  overflow-x:hidden;
+  position:relative;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size:22px 22px;
+  pointer-events:none;
+  opacity:.5;
+  z-index:0;
+}
+.wrap{
+  max-width:640px;
+  margin:0 auto;
+  padding:22px 18px 70px;
+  position:relative;
+  z-index:1;
+}
+
+/* ---------- Header ---------- */
+header{
+  text-align:center;
+  padding:10px 0 18px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:6px;
+}
+.brand svg{width:34px;height:34px;flex-shrink:0;}
+h1{
+  font-family:'Aref Ruqaa',serif;
+  font-weight:700;
+  font-size:2.2rem;
+  margin:0;
+  background:linear-gradient(90deg, var(--gold), var(--rose));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  letter-spacing:1px;
+}
+.tagline{
+  color:var(--muted);
+  font-size:.92rem;
+  margin:0;
+  font-weight:400;
+}
+
+/* ---------- Room bar ---------- */
+.roombar{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;
+  padding:10px 12px;
+  margin-bottom:18px;
+  backdrop-filter:blur(6px);
+}
+.room-status{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--faint);
+  flex-shrink:0;
+  box-shadow:0 0 0 0 rgba(224,80,122,.6);
+}
+.room-status.live{
+  background:var(--teal);
+  animation:pulse 1.8s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(79,176,165,.55);}
+  70%{box-shadow:0 0 0 8px rgba(79,176,165,0);}
+  100%{box-shadow:0 0 0 0 rgba(79,176,165,0);}
+}
+.roombar input{
+  flex:1;
+  background:transparent;
+  border:none;
+  color:var(--ink);
+  font-family:'Tajawal',sans-serif;
+  font-size:.9rem;
+  outline:none;
+  min-width:0;
+  direction:rtl;
+}
+.roombar input::placeholder{color:var(--faint);}
+.pillbtn{
+  border:none;
+  border-radius:12px;
+  padding:8px 14px;
+  font-family:'Tajawal',sans-serif;
+  font-weight:700;
+  font-size:.82rem;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:transform .15s ease, filter .15s ease;
+}
+.pillbtn:active{transform:scale(.94);}
+.pillbtn.primary{background:linear-gradient(90deg,var(--rose),var(--rose-dim));color:#fff;}
+.pillbtn.ghost{background:rgba(255,255,255,.08);color:var(--muted);}
+.gear{
+  background:none;border:none;cursor:pointer;
+  color:var(--faint); font-size:1.15rem; padding:4px;
+  flex-shrink:0;
+}
+
+/* ---------- Tabs ---------- */
+.tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+  margin-bottom:22px;
+}
+.tab{
+  border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.03);
+  color:var(--muted);
+  border-radius:14px;
+  padding:11px 4px;
+  text-align:center;
+  font-size:.82rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:all .2s ease;
+  line-height:1.5;
+}
+.tab .n{display:block;font-size:.68rem;font-weight:400;opacity:.75;margin-top:2px;}
+.tab.active{
+  background:linear-gradient(160deg, var(--panel2), var(--panel));
+  color:var(--ink);
+  border-color:var(--gold-dim);
+  box-shadow:0 8px 20px -8px rgba(215,163,78,.35);
+}
+
+/* ---------- Card stage ---------- */
+.stage{
+  perspective:1600px;
+  margin:6px auto 22px;
+  width:100%;
+  max-width:400px;
+  aspect-ratio:3/4.1;
+}
+.card3d{
+  width:100%;height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .65s cubic-bezier(.4,.15,.2,1);
+  cursor:pointer;
+}
+.card3d.flipped{transform:rotateY(180deg);}
+.face{
+  position:absolute; inset:0;
+  border-radius:var(--r-card);
+  backface-visibility:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:26px;
+  box-shadow:var(--shadow);
+  text-align:center;
+}
+.face-back{
+  background:
+    radial-gradient(circle at 30% 20%, rgba(224,80,122,.5), transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(79,176,165,.4), transparent 55%),
+    linear-gradient(155deg, var(--panel2), #1c0f27 70%);
+  border:1px solid rgba(255,255,255,.08);
+}
+.face-back .motif{
+  width:120px;height:120px;
+  opacity:.85;
+}
+.face-back .backlabel{
+  margin-top:16px;
+  font-family:'Aref Ruqaa',serif;
+  font-size:1.5rem;
+  color:var(--gold);
+  letter-spacing:1px;
+}
+.face-back .backsub{
+  margin-top:4px;
+  color:var(--muted);
+  font-size:.78rem;
+}
+.face-front{
+  background:linear-gradient(165deg, #3a1f4c, #241432 65%);
+  border:1px solid rgba(255,255,255,.08);
+  transform:rotateY(180deg);
+  gap:14px;
+}
+.badge{
+  display:inline-block;
+  padding:5px 16px;
+  border-radius:999px;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.5px;
+}
+.badge.truth{background:rgba(91,163,201,.18);color:var(--truth);border:1px solid rgba(91,163,201,.4);}
+.badge.dare{background:rgba(224,80,122,.18);color:var(--rose);border:1px solid rgba(224,80,122,.4);}
+.badge.chance{background:rgba(215,163,78,.18);color:var(--gold);border:1px solid rgba(215,163,78,.4);}
+.badge.past{background:rgba(79,176,165,.18);color:var(--teal);border:1px solid rgba(79,176,165,.4);}
+.badge.confess{background:rgba(224,80,122,.18);color:var(--rose);border:1px solid rgba(224,80,122,.4);}
+.qtext{
+  font-family:'Tajawal',sans-serif;
+  font-weight:700;
+  font-size:1.18rem;
+  line-height:1.75;
+  color:var(--ink);
+}
+.qmeta{
+  color:var(--faint);
+  font-size:.74rem;
+  margin-top:4px;
+}
+
+/* ---------- Controls ---------- */
+.controls{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin-bottom:14px;
+}
+.bigbtn{
+  border:none;
+  border-radius:16px;
+  padding:15px 28px;
+  font-family:'Tajawal',sans-serif;
+  font-weight:900;
+  font-size:1rem;
+  cursor:pointer;
+  color:#1a0f22;
+  background:linear-gradient(90deg, var(--gold), #f0c878);
+  box-shadow:0 12px 24px -8px rgba(215,163,78,.45);
+  transition:transform .15s ease;
+  flex:1;
+  max-width:230px;
+}
+.bigbtn:active{transform:scale(.96);}
+.smallbtn{
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.04);
+  color:var(--muted);
+  border-radius:16px;
+  padding:15px 16px;
+  cursor:pointer;
+  font-size:1.1rem;
+  transition:transform .15s ease, background .2s ease;
+}
+.smallbtn:active{transform:scale(.9);}
+
+.progress{
+  text-align:center;
+  color:var(--faint);
+  font-size:.82rem;
+  margin-bottom:26px;
+}
+.progress b{color:var(--muted);}
+
+/* ---------- Info panel ---------- */
+.note{
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:16px;
+  padding:16px 18px;
+  color:var(--muted);
+  font-size:.84rem;
+  line-height:1.85;
+}
+.note b{color:var(--rose);}
+
+footer{
+  text-align:center;
+  color:var(--faint);
+  font-size:.75rem;
+  margin-top:34px;
+  line-height:1.9;
+}
+footer .heart{color:var(--rose);}
+
+/* ---------- Modal ---------- */
+.modal-bg{
+  position:fixed; inset:0;
+  background:rgba(10,5,14,.7);
+  backdrop-filter:blur(3px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+  padding:20px;
+}
+.modal-bg.open{display:flex;}
+.modal{
+  background:linear-gradient(160deg, var(--panel2), var(--deep2));
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;
+  padding:24px;
+  max-width:420px;
+  width:100%;
+  box-shadow:var(--shadow);
+}
+.modal h3{
+  font-family:'Aref Ruqaa',serif;
+  color:var(--gold);
+  margin:0 0 12px;
+  font-size:1.3rem;
+}
+.modal p{color:var(--muted);font-size:.86rem;line-height:1.8;margin:0 0 12px;}
+.modal a{color:var(--teal);text-decoration:underline;}
+.modal input{
+  width:100%;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;
+  padding:10px 12px;
+  color:var(--ink);
+  font-family:'Tajawal',sans-serif;
+  margin-bottom:10px;
+  direction:ltr;
+  text-align:left;
+  font-size:.85rem;
+}
+.modal .row{display:flex;gap:8px;margin-top:14px;}
+.modal .row .pillbtn{flex:1;text-align:center;padding:11px;}
+
+.toast{
+  position:fixed;
+  bottom:24px; left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--panel2);
+  border:1px solid rgba(255,255,255,.12);
+  color:var(--ink);
+  padding:12px 20px;
+  border-radius:14px;
+  font-size:.85rem;
+  box-shadow:var(--shadow);
+  opacity:0;
+  transition:opacity .3s, transform .3s;
+  z-index:60;
+  pointer-events:none;
+  max-width:90%;
+  text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media (max-width:380px){
+  h1{font-size:1.8rem;}
+  .qtext{font-size:1.05rem;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.1 4.5 5.6 3.7 8 3.1 10 4.1 12 6.5c2-2.4 4-3.4 6.4-2.8 3.5.8 5.2 4.4 3.6 8-2.5 4.7-10 9.3-10 9.3z" fill="url(#g1)"/><defs><linearGradient id="g1" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#d7a34e"/><stop offset="1" stop-color="#e0507a"/></linearGradient></defs></svg>
+      <h1>وِصال</h1>
+    </div>
+    <p class="tagline">تحدي وصراحة · ذكرياتنا · اعترافات — لعبة لاثنين بس</p>
+  </header>
+
+  <div class="roombar">
+    <div class="room-status" id="roomStatus"></div>
+    <input id="roomInput" type="text" placeholder="كود الغرفة الخاصة (اختياري)" maxlength="12">
+    <button class="pillbtn primary" id="roomBtn">دخول</button>
+    <button class="gear" id="gearBtn" title="إعدادات المزامنة">⚙</button>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-cat="td">تحدي وصراحة<span class="n">150 ورقة</span></div>
+    <div class="tab" data-cat="past">ذكرياتنا<span class="n">150 سؤال</span></div>
+    <div class="tab" data-cat="confess">اعترافات<span class="n">200 سؤال</span></div>
+  </div>
+
+  <div class="stage">
+    <div class="card3d" id="card3d">
+      <div class="face face-back">
+        <svg class="motif" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="46" stroke="#d7a34e" stroke-opacity=".55" stroke-width="1.2"/>
+          <circle cx="50" cy="50" r="34" stroke="#e0507a" stroke-opacity=".45" stroke-width="1"/>
+          <path d="M50 30 C 40 18, 20 25, 22 42 C 24 60, 40 68, 50 80 C 60 68, 76 60, 78 42 C 80 25, 60 18, 50 30 Z" fill="#e0507a" fill-opacity=".18" stroke="#e0507a" stroke-opacity=".6" stroke-width="1.2"/>
+        </svg>
+        <div class="backlabel" id="backLabel">تحدي وصراحة</div>
+        <div class="backsub">دوس علشان تسحب ورقة</div>
+      </div>
+      <div class="face face-front">
+        <span class="badge truth" id="cardBadge">صراحة</span>
+        <div class="qtext" id="cardText">دوس على الورقة تحت لتشوف السؤال</div>
+        <div class="qmeta" id="cardMeta"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="smallbtn" id="shuffleBtn" title="إعادة خلط الفئة">🔀</button>
+    <button class="bigbtn" id="drawBtn">اسحب ورقة</button>
+    <button class="smallbtn" id="skipBtn" title="التالي">⏭</button>
+  </div>
+  <div class="progress" id="progressLine">استعدوا للعب…</div>
+
+  <div class="note" id="noteBox">
+    <b>إزاي تلعبوا؟</b> افتحوا الرابط الاتنين، ادخلوا بنفس <b>كود الغرفة</b> (لو عايزين تلعبوا مزامَن سوا وانتوا بعيد)، وبعدين حدد الفئة وابدأ تسحب ورق بالتبادل. كل مرة تفتحوا اللعبة، ترتيب الورق بيتغيّر من جديد 🌙
+  </div>
+
+  <footer>
+    صُممت لعينين حلوين بس <span class="heart">♥</span><br>
+    خصوصية تامة — كل حاجة بتفضل بينكم الاتنين.
+  </footer>
+</div>
+
+<!-- Settings modal -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3>مزامنة الغرفة الخاصة</h3>
+    <p>
+      عشان الاتنين تشوفوا نفس الورقة اللي بتتسحب لحظيًا وانتوا في جهازين مختلفين، اللعبة محتاجة "صندوق" بسيط ومجاني لتخزين حالة اللعب. أسهل طريقة:
+    </p>
+    <p>
+      1) روح على <a href="https://firebase.google.com" target="_blank">firebase.google.com</a> واعمل مشروع مجاني.<br>
+      2) من القائمة، فعّل <b>Realtime Database</b> وابدأ في وضع Test mode.<br>
+      3) انسخ الرابط اللي شكله يشبه:<br>
+      <code style="direction:ltr;display:block;margin-top:4px;color:#d7a34e;">https://your-project.firebaseio.com</code>
+      وحطه هنا تحت.
+    </p>
+    <input id="fbUrlInput" type="text" placeholder="https://your-project.firebaseio.com">
+    <p style="font-size:.75rem;">من غير الرابط ده، هتقدروا تلعبوا برضو على نفس الجهاز أو بالتبادل، بس مش هيبقى فيه مزامنة لحظية بين جهازين مختلفين.</p>
+    <div class="row">
+      <button class="pillbtn ghost" id="modalCancel">إلغاء</button>
+      <button class="pillbtn primary" id="modalSave">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="card_data.js"></script>
+<script>
+/* ============ Deck setup ============ */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+const TD_DECK_RAW = [
+  ...CARD_DATA.truth.map(t=>({type:'truth', text:t})),
+  ...CARD_DATA.dare.map(t=>({type:'dare', text:t})),
+  ...CARD_DATA.chance.map(t=>({type:'chance', text:t})),
+];
+const PAST_DECK_RAW = CARD_DATA.past.map(t=>({type:'past', text:t}));
+const CONFESS_DECK_RAW = CARD_DATA.confess.map(t=>({type:'confess', text:t}));
+
+const CATS = {
+  td:   { label:'تحدي وصراحة', raw: TD_DECK_RAW, badgeMap:{truth:'صراحة',dare:'تحدي',chance:'فرصة'} },
+  past: { label:'ذكرياتنا',    raw: PAST_DECK_RAW, badgeMap:{past:'ذكرى'} },
+  confess:{ label:'اعترافات',  raw: CONFESS_DECK_RAW, badgeMap:{confess:'اعتراف'} },
+};
+
+let state = {
+  cat: 'td',
+  decks: {}, // cat -> shuffled array of indices (into raw)
+  pos: {},   // cat -> current position (cards drawn so far)
+};
+
+// fresh shuffle every time the page loads, per category
+Object.keys(CATS).forEach(cat=>{
+  const n = CATS[cat].raw.length;
+  const idxs = shuffle([...Array(n).keys()]);
+  state.decks[cat] = idxs;
+  state.pos[cat] = -1; // -1 = no card drawn yet (showing back)
+});
+
+/* ============ Room sync (optional, via Firebase RTDB REST) ============ */
+let room = {
+  code: null,
+  fbUrl: localStorage.getItem('wisal_fb_url') || '',
+  poll: null,
+  lastRemoteTs: 0,
+};
+
+function fbPath(code){ return room.fbUrl.replace(/\/$/,'') + '/wisal_rooms/' + encodeURIComponent(code) + '.json'; }
+
+async function fbGet(code){
+  const res = await fetch(fbPath(code));
+  if(!res.ok) return null;
+  return res.json();
+}
+async function fbSet(code, data){
+  const res = await fetch(fbPath(code), {
+    method:'PUT',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(data)
+  });
+  return res.ok;
+}
+
+async function joinRoom(code){
+  if(!room.fbUrl){
+    showToast('محتاجين رابط Firebase الأول من ⚙ الإعدادات علشان المزامنة تشتغل');
+    openModal();
+    return;
+  }
+  room.code = code;
+  setRoomStatus(false);
+  let remote = null;
+  try{ remote = await fbGet(code); }catch(e){ showToast('تعذر الاتصال بالغرفة، جرب تاني'); return; }
+
+  if(!remote){
+    // create fresh shared state (deterministic shuffle for this room)
+    const shared = { decks:{}, pos:{}, ts: Date.now() };
+    Object.keys(CATS).forEach(cat=>{
+      const n = CATS[cat].raw.length;
+      shared.decks[cat] = shuffle([...Array(n).keys()]);
+      shared.pos[cat] = -1;
+    });
+    await fbSet(code, shared);
+    remote = shared;
+  }
+  applyRemote(remote);
+  setRoomStatus(true);
+  showToast('دخلتوا الغرفة: ' + code);
+  startPolling();
+}
+
+function applyRemote(remote){
+  state.decks = remote.decks;
+  state.pos = remote.pos;
+  room.lastRemoteTs = remote.ts || 0;
+  renderCard();
+  updateProgress();
+}
+
+function startPolling(){
+  stopPolling();
+  room.poll = setInterval(async ()=>{
+    if(!room.code) return;
+    try{
+      const remote = await fbGet(room.code);
+      if(remote && remote.ts > room.lastRemoteTs){
+        applyRemote(remote);
+      }
+    }catch(e){/* silent */}
+  }, 2500);
+}
+function stopPolling(){
+  if(room.poll) clearInterval(room.poll);
+  room.poll = null;
+}
+function setRoomStatus(live){
+  document.getElementById('roomStatus').classList.toggle('live', live);
+}
+
+async function pushState(){
+  if(!room.code || !room.fbUrl) return;
+  const payload = { decks: state.decks, pos: state.pos, ts: Date.now() };
+  room.lastRemoteTs = payload.ts;
+  try{ await fbSet(room.code, payload); }catch(e){/* silent */}
+}
+
+/* ============ UI logic ============ */
+const card3d = document.getElementById('card3d');
+const cardText = document.getElementById('cardText');
+const cardBadge = document.getElementById('cardBadge');
+const cardMeta = document.getElementById('cardMeta');
+const backLabel = document.getElementById('backLabel');
+const progressLine = document.getElementById('progressLine');
+
+function currentCard(){
+  const cat = state.cat;
+  const pos = state.pos[cat];
+  if(pos < 0) return null;
+  const rawIdx = state.decks[cat][pos];
+  return CATS[cat].raw[rawIdx];
+}
+
+function badgeClass(type){
+  if(type==='truth') return 'truth';
+  if(type==='dare') return 'dare';
+  if(type==='chance') return 'chance';
+  if(type==='past') return 'past';
+  return 'confess';
+}
+
+function renderCard(){
+  const cat = state.cat;
+  backLabel.textContent = CATS[cat].label;
+  const card = currentCard();
+  if(!card){
+    card3d.classList.remove('flipped');
+    cardText.textContent = 'دوس على الورقة تحت لتشوف السؤال';
+    cardBadge.textContent = '';
+    cardBadge.className = 'badge';
+    cardMeta.textContent = '';
+    return;
+  }
+  const label = CATS[cat].badgeMap[card.type] || '';
+  cardBadge.textContent = label;
+  cardBadge.className = 'badge ' + badgeClass(card.type);
+  cardText.textContent = card.text;
+  cardMeta.textContent = CATS[cat].label;
+  card3d.classList.add('flipped');
+}
+
+function updateProgress(){
+  const cat = state.cat;
+  const total = CATS[cat].raw.length;
+  const pos = state.pos[cat];
+  const drawn = pos + 1;
+  progressLine.innerHTML = `<b>${drawn}</b> من <b>${total}</b> ورقة — ${CATS[cat].label}`;
+  if(pos >= total - 1){
+    progressLine.innerHTML += ' · خلصتوا الفئة دي 🎉 دوسوا 🔀 لخلط جديد';
+  }
+}
+
+function draw(){
+  const cat = state.cat;
+  const total = CATS[cat].raw.length;
+  let pos = state.pos[cat];
+  if(pos >= total - 1){
+    showToast('خلصتوا كل ورق الفئة دي! دوس 🔀 لخلط جديد');
+    return;
+  }
+  pos += 1;
+  state.pos[cat] = pos;
+  card3d.classList.remove('flipped');
+  setTimeout(()=>{ renderCard(); updateProgress(); pushState(); }, 160);
+}
+
+function reshuffleCurrent(){
+  const cat = state.cat;
+  const n = CATS[cat].raw.length;
+  state.decks[cat] = shuffle([...Array(n).keys()]);
+  state.pos[cat] = -1;
+  card3d.classList.remove('flipped');
+  setTimeout(()=>{ renderCard(); updateProgress(); pushState(); }, 160);
+  showToast('اتخلط الورق من جديد 🔀');
+}
+
+function switchCat(cat){
+  state.cat = cat;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.cat===cat));
+  renderCard();
+  updateProgress();
+}
+
+/* ============ Events ============ */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click', ()=> switchCat(t.dataset.cat));
+});
+document.getElementById('drawBtn').addEventListener('click', draw);
+document.getElementById('skipBtn').addEventListener('click', draw);
+document.getElementById('shuffleBtn').addEventListener('click', reshuffleCurrent);
+card3d.addEventListener('click', ()=>{
+  if(state.pos[state.cat] < 0) draw();
+});
+
+document.getElementById('roomBtn').addEventListener('click', ()=>{
+  const code = document.getElementById('roomInput').value.trim();
+  if(!code){ showToast('اكتب كود غرفة الاول (اي كلمة يعرفها الاتنين)'); return; }
+  joinRoom(code);
+});
+
+const modalBg = document.getElementById('modalBg');
+function openModal(){
+  document.getElementById('fbUrlInput').value = room.fbUrl;
+  modalBg.classList.add('open');
+}
+function closeModal(){ modalBg.classList.remove('open'); }
+document.getElementById('gearBtn').addEventListener('click', openModal);
+document.getElementById('modalCancel').addEventListener('click', closeModal);
+document.getElementById('modalSave').addEventListener('click', ()=>{
+  const v = document.getElementById('fbUrlInput').value.trim();
+  room.fbUrl = v;
+  localStorage.setItem('wisal_fb_url', v);
+  closeModal();
+  showToast('تم الحفظ ✔');
+});
+
+let toastTimer=null;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 2800);
+}
+
+updateProgress();
+</script>
+</body>
+</html>
